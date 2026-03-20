@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AD|TENNIS -- Академия тенниса в Ростове-на-Дону</title>
+
+<style>
+:root{
+  --bg:#ffffff;
+  --soft:#f9f9f9;
+  --text:#000000;
+  --muted:#666666;
+  --accent:#000000;
+  --accent-hover:#333333;
+  --radius:20px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  width:100%;
+  overflow-x:clip;
+  font-weight:300;
+}
+
+section{
+  padding:90px 20px;
+  position:relative;
+  max-width:100%;
+}
+
+.alt{
+  background:var(--soft);
+}
+
+.container{
+  max-width:1000px;
+  margin:auto;
+  position:relative;
+  z-index:2;
+  width:100%;
+}
+
+h1{
+  font-size:60px;
+  letter-spacing:-.03em;
+  margin-bottom:20px;
+  line-height:1.1;
+  color:#000000;
+  font-weight:400;
+}
+
+h2{
+  font-size:36px;
+  margin-bottom:40px;
+  line-height:1.2;
+  position:relative;
+  display:inline-block;
+  font-weight:400;
+}
+
+h2::after{
+  content:'';
+  position:absolute;
+  bottom:-8px;
+  left:0;
+  width:60px;
+  height:2px;
+  background:var(--accent);
+  border-radius:1px;
+  transform-origin:left;
+  animation:lineExpand 1s var(--ease) forwards;
+}
+
+@keyframes lineExpand{
+  from{ transform:scaleX(0); }
+  to{ transform:scaleX(1); }
+}
+
+h3{
+  font-size:20px;
+  margin-bottom:12px;
+  font-weight:400;
+}
+
+p{
+  font-size:16px;
+  color:var(--muted);
+  font-weight:300;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.grid-2{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:40px;
+}
+
+.card{
+  background:#fff;
+  border-radius:var(--radius);
+  padding:30px;
+  box-shadow:0 10px 30px rgba(0,0,0,.05);
+  transition:all 0.4s var(--ease);
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(0,0,0,0.08);
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 15px 40px rgba(0,0,0,.08);
+  border-color:rgba(0,0,0,0.12);
+}
+
+.card-popular{
+  border:1px solid var(--accent);
+}
+
+.card-popular::after{
+  content:'ПОПУЛЯРНО';
+  position:absolute;
+  top:20px;
+  right:-30px;
+  background:var(--accent);
+  color:white;
+  padding:6px 30px;
+  transform:rotate(45deg);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:0.5px;
+}
+
+.price{
+  font-size:36px;
+  margin:15px 0;
+  color:var(--text);
+  font-weight:400;
+}
+
+.price-single{
+  font-size:28px;
+  display:block;
+  margin:8px 0;
+  font-weight:400;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-top:25px;
+  padding:14px 32px;
+  background:var(--accent);
+  color:#fff;
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:400;
+  font-size:16px;
+  transition:all 0.3s var(--ease);
+  border:none;
+  cursor:pointer;
+  box-shadow:0 6px 20px rgba(0,0,0,.1);
+  position:relative;
+  overflow:hidden;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  background:var(--accent-hover);
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.btn-outline{
+  background:transparent;
+  border:1px solid var(--accent);
+  color:var(--accent);
+  box-shadow:none;
+}
+
+.btn-outline:hover{
+  background:var(--accent);
+  color:white;
+}
+
+.hero{
+  min-height:90vh;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  background:var(--bg);
+}
+
+.fade-up{
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 0.8s var(--ease);
+}
+
+.fade-up.show{
+  opacity:1;
+  transform:none;
+}
+
+.fade-left{
+  opacity:0;
+  transform:translateX(-40px);
+  transition:all 0.8s var(--ease) 0.2s;
+}
+
+.fade-left.show{
+  opacity:1;
+  transform:none;
+}
+
+.fade-right{
+  opacity:0;
+  transform:translateX(40px);
+  transition:all 0.8s var(--ease) 0.2s;
+}
+
+.fade-right.show{
+  opacity:1;
+  transform:none;
+}
+
+.fade-in{
+  opacity:0;
+  transition:all 1s var(--ease) 0.3s;
+}
+
+.fade-in.show{
+  opacity:1;
+}
+
+.scale-in{
+  opacity:0;
+  transform:scale(0.95);
+  transition:all 0.8s var(--ease) 0.4s;
+}
+
+.scale-in.show{
+  opacity:1;
+  transform:scale(1);
+}
+
+.bounce-in{
+  opacity:0;
+  transform:translateY(80px);
+  transition:all 0.6s var(--ease) 0.6s;
+}
+
+.bounce-in.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.included-list{
+  margin:20px 0;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+
+.included-item{
+  display:flex;
+  align-items:center;
+  padding:10px 0;
+  border-bottom:1px solid rgba(0,0,0,0.03);
+  transition:transform 0.3s var(--ease);
+}
+
+.included-item:hover{
+  transform:translateX(5px);
+}
+
+.included-item i{
+  margin-right:12px;
+  font-size:18px;
+  width:24px;
+}
+
+.alert-note{
+  background:#fff;
+  padding:20px 25px;
+  border-radius:var(--radius);
+  margin-top:30px;
+  border-left:4px solid var(--accent);
+  box-shadow:0 10px 25px rgba(0,0,0,.04);
+}
+
+.cta-section{
+  text-align:center;
+  padding:60px 30px;
+  background:#000000;
+  color:white;
+  border-radius:var(--radius);
+  overflow:hidden;
+  position:relative;
+}
+
+.cta-section h2,
+.cta-section p{
+  color:white;
+}
+
+footer{
+  text-align:center;
+  padding:60px 20px;
+  color:white;
+  position:relative;
+  overflow:hidden;
+  background:#000000;
+}
+
+/* Секция тренера */
+.trainer-section{
+  display:flex;
+  align-items:center;
+  gap:50px;
+}
+
+.trainer-info{
+  flex:1;
+}
+
+@media (max-width:768px){
+  .trainer-section{
+    flex-direction:column;
+  }
+  
+  h1{
+    font-size:40px;
+  }
+  
+  h2{
+    font-size:28px;
+  }
+  
+  .grid{
+    grid-template-columns:1fr;
+  }
+}
+
+/* Стили для карточек форматов */
+.format-card {
+  position: relative;
+}
+
+.format-icon {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.format-features {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+}
+
+.format-features li {
+  margin-bottom: 8px;
+  padding-left: 20px;
+  position: relative;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.format-features li:before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 16px;
+}
+
+.format-price {
+  font-size: 24px;
+  font-weight: 400;
+  margin: 15px 0 8px;
+  color: var(--text);
+}
+
+.format-details {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.training-block {
+  background: var(--soft);
+  border-radius: var(--radius);
+  padding: 30px;
+  margin-top: 20px;
+}
+
+.training-block h3 {
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.training-block p {
+  color: var(--muted);
+}
+
+.marquee{
+  position:absolute;
+  bottom:15px;
+  left:0;
+  width:100%;
+  white-space:nowrap;
+  overflow:hidden;
+  color:rgba(255,255,255,0.3);
+  font-size:12px;
+}
+
+.marquee span{
+  display:inline-block;
+  padding-left:100%;
+  animation:marquee 20s linear infinite;
+}
+
+@keyframes marquee{
+  0%{ transform:translateX(0); }
+  100%{ transform:translateX(-100%); }
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap">
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="fade-up">
+      <h1 style="color:#000000;">AD|TENNIS</h1>
+      <p style="font-size:18px; max-width:500px; color:#666;">
+        Академия тенниса в Ростове-на-Дону
+      </p>
+      <a href="#formats" class="btn fade-up" style="background:#000; color:#fff;">
+        <i class="fas fa-table-tennis"></i>
+        Выбрать формат
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- О ТРЕНЕРЕ -->
+<section class="alt">
+  <div class="container">
+    <div class="trainer-section">
+      <div class="trainer-info fade-right">
+        <h2>Тренер</h2>
+        <h3>Дерябкин Аркадий Олегович</h3>
+        <p>Действующий спортсмен. Участник и победитель турниров серии РТТ и ITF.</p>
+        <div class="included-list">
+          <div class="included-item"><i class="fas fa-trophy"></i> Победитель турниров РТТ</div>
+          <div class="included-item"><i class="fas fa-medal"></i> Участник турниров ITF</div>
+          <div class="included-item"><i class="fas fa-running"></i> Действующий спортсмен</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ФОРМАТЫ ТРЕНИРОВОК -->
+<section id="formats">
+  <div class="container">
+    <h2 class="scale-in">Форматы тренировок</h2>
+    <p class="fade-up" style="font-size:18px; margin-bottom:30px; text-align:center; color:#666;">
+      Группы формируются по уровню. Аренда корта включена.
+    </p>
+    
+    <div class="grid">
+      <div class="card fade-left format-card">
+        <div class="format-icon">🟢</div>
+        <h3>JUST TENNIS</h3>
+        <p style="color:#666;">Для тех, кто хочет просто играть</p>
+        <ul class="format-features">
+          <li>Группа 5–6 человек</li>
+          <li>Игра + базовая техника</li>
+          <li>Без давления и спорта</li>
+          <li>Аренда корта включена</li>
+        </ul>
+        <div class="format-price">8 000 ₽ / месяц</div>
+        <p class="format-details">8 тренировок · 1 час</p>
+      </div>
+      
+      <div class="card fade-up format-card card-popular">
+        <div class="format-icon">🔵</div>
+        <h3>PROGRESS</h3>
+        <p style="color:#666;">Для тех, кто хочет расти</p>
+        <ul class="format-features">
+          <li>Группа 4–5 человек</li>
+          <li>Техника, движение, задания</li>
+          <li>Больше внимания тренера</li>
+          <li>Аренда корта включена</li>
+        </ul>
+        <div class="format-price">14 000 ₽ / месяц</div>
+        <p class="format-details">14 тренировок · 1 час</p>
+      </div>
+      
+      <div class="card fade-up format-card">
+        <div class="format-icon">🔴</div>
+        <h3>SPORT</h3>
+        <p style="color:#666;">Соревновательный формат</p>
+        <ul class="format-features">
+          <li>Группа 3–4 человека</li>
+          <li>Матчи, тактика, давление</li>
+          <li>Высокая интенсивность</li>
+          <li>Аренда корта включена</li>
+        </ul>
+        <div class="format-price">22 000 ₽ / месяц</div>
+        <p class="format-details">22тренировки · 1 часу</p>
+      </div>
+      
+      <div class="card fade-right format-card">
+        <div class="format-icon">⚫</div>
+        <h3>Индивидуально</h3>
+        <p style="color:#666;">Персональная работа</p>
+        <ul class="format-features">
+          <li>Техника и тактика</li>
+          <li>Под уровень игрока</li>
+          <li>Максимум внимания</li>
+          <li>Аренда корта включена</li>
+        </ul>
+        <div class="format-price"> 5 000₽ / час</div>
+        <p class="format-details">Гибкий график</p>
+      </div>
+    </div>
+    
+    <div class="alert-note fade-in">
+      <p><i class="fas fa-info-circle"></i> <strong>Важная информация:</strong></p>
+      <ul style="margin-top:10px; padding-left:20px; color:#666;">
+        <li>Абонемент -- месячный</li>
+        <li>Пропуски не переносятся</li>
+        <li>Переход между форматами -- по рекомендации тренера</li>
+        <li>Аренда ракеток предоставляется</li>
+        <li>Вода на тренировках бесплатна</li>
+      </ul>
+      <p style="margin-top:15px; color:#666; font-style:italic;">
+        Можно просто играть. А можно расти -- если появится желание.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ПОЧЕМУ ТЕННИС -->
+<section class="alt">
+  <div class="container">
+    <h2 class="fade-left">Почему теннис</h2>
+    <div class="grid-2">
+      <div class="fade-left">
+        <div class="training-block">
+          <h3><i class="fas fa-brain"></i> Интеллектуальная игра</h3>
+          <p>Теннис -- это шахматы в движении. Каждый удар требует стратегического мышления и быстрого принятия решений.</p>
+        </div>
+        <div class="training-block">
+          <h3><i class="fas fa-heartbeat"></i> Полноценная нагрузка</h3>
+          <p>Задействуются все группы мышц, развивается координация, скорость реакции и выносливость.</p>
+        </div>
+      </div>
+      <div class="fade-right">
+        <div class="training-block">
+          <h3><i class="fas fa-users"></i> Социальный спорт</h3>
+          <p>Теннис объединяет людей разных возрастов и профессий. Идеальный способ расширить круг общения.</p>
+        </div>
+        <div class="training-block">
+          <h3><i class="fas fa-child"></i> Для любого возраста</h3>
+          <p>Теннисом можно заниматься с 6 лет и до глубокой старости. Это спорт на всю жизнь.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- РАЗОВЫЕ ТРЕНИРОВКИ -->
+<section>
+  <div class="container">
+    <h2 class="scale-in">Разовые тренировки</h2>
+    <p class="fade-up" style="font-size:18px; margin-bottom:30px; color:#666;">
+      Идеально для тех, кто хочет попробовать или не готов к регулярным занятиям
+    </p>
+    
+    <div class="grid">
+      <div class="card fade-left">
+        <h3><i class="fas fa-user"></i> Индивидуальная</h3>
+        <div class="format-price">5 000 ₽ / час</div>
+<p class="format-details">Аренда корта включена</p>
+        <p>Персональное занятие с тренером. Максимум внимания и быстрый прогресс.</p>
+        <div class="included-list">
+          <div class="included-item"><i class="fas fa-check-circle"></i> Индивидуальный план</div>
+          <div class="included-item"><i class="fas fa-check-circle"></i> Аренда ракеток</div>
+          <div class="included-item"><i class="fas fa-check-circle"></i> Аренда корта включена</div>
+          <div class="included-item"><i class="fas fa-check-circle"></i> Бесплатная вода</div>
+        </div>
+        <a href="#contact" class="btn btn-outline" style="margin-top:20px; border-color:#000; color:#000;">
+          <i class="fas fa-calendar-check"></i>
+          Записаться
+        </a>
+      </div>
+      
+      <div class="card fade-up card-popular">
+        <h3><i class="fas fa-users"></i> Групповая</h3>
+        <div class="price-single">1 500 ₽ / час</div>
+        <p>Тренировка в группе 4 человека. Эффективно и доступно.</p>
+        <div class="included-list">
+          <div class="included-item"><i class="fas fa-check-circle"></i> Групповая динамика</div>
+          <div class="included-item"><i class="fas fa-check-circle"></i> Аренда ракеток</div>
+          <div class="included-item"><i class="fas fa-check-circle"></i> Аренда корта включена</div>
+          <div class="included-item"><i class="fas fa-check-circle"></i> Бесплатная вода</div>
+        </div>
+        <a href="#contact" class="btn" style="margin-top:20px; background:#000; color:#fff;">
+          <i class="fas fa-calendar-check"></i>
+          Записаться
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПРИЗЫВ К ДЕЙСТВИЮ -->
+<section>
+  <div class="container">
+    <div class="cta-section bounce-in">
+      <h2>Начните играть в теннис</h2>
+      <p style="font-size:18px; margin:20px 0 30px; max-width:500px; margin:0 auto 30px; color:rgba(255,255,255,0.9);">
+        Первая тренировка со скидкой 20% для новых учеников
+      </p>
+      <a href="#contact" class="btn" style="background:#fff; color:#000;">
+        <i class="fas fa-gift"></i>
+        Получить скидку
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+<section id="contact" class="alt">
+  <div class="container">
+    <h2 class="fade-left">Запись на тренировки</h2>
+    
+    <div class="grid-2">
+      <div class="fade-left">
+        <div class="card">
+          <h3><i class="fas fa-map-marker-alt"></i> Адрес</h3>
+          <p style="color:#666;">г. Ростов-на-Дону<br>ул. 1-й Конной Армии, 4А</p>
+          
+          <h3 style="margin-top:25px;"><i class="fas fa-clock"></i> Часы работы</h3>
+          <p style="color:#666;">Пн-Пт: 9:00 - 22:00<br>Сб-Вс: 10:00 - 20:00</p>
+          
+          <h3 style="margin-top:25px;"><i class="fas fa-phone"></i> Телефон</h3>
+          <p style="color:#666;">+7 (995) 378-54-88</p>
+        </div>
+      </div>
+      
+      <div class="fade-right">
+        <div class="card">
+          <h3><i class="fab fa-telegram"></i> Быстрая связь</h3>
+          <p style="color:#666;">Самый быстрый способ записаться на тренировку -- написать в Telegram</p>
+          
+          <a href="https://t.me/adtennis" class="btn" style="margin-top:25px; width:100%; justify-content:center; background:#000; color:#fff;">
+            <i class="fab fa-telegram"></i>
+            Написать в Telegram
+          </a>
+          
+          <p style="margin-top:15px; text-align:center; font-size:14px; color:#666;">
+            Обычно отвечаем в течение 15 минут
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="display:flex; justify-content:center; gap:25px; margin-bottom:25px; flex-wrap:wrap;">
+  
+  <a href="https://instagram.com/ad_tennis_academy_rnd target="_blank" style="color:rgba(255,255,255,0.7); font-size:22px;">
+    <i class="fab fa-instagram"></i>
+  </a>
+  
+  <a href="https://t.me/adtennis ="_blank" style="color:rgba(255,255,255,0.7); font-size:22px;">
+    <i class="fab fa-telegram"></i>
+  </a>
+  
+  <a href="https://wa.me/79953785488" target="_blank" style="color:rgba(255,255,255,0.7); font-size:22px;">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  
+  </a>
+
+</div>
+      
+     
+      
+      <p style="color:rgba(255,255,255,0.5); font-size:13px;">
+        © 2026 AD|TENNIS. Дерябкин Аркадий Олегович.
+      </p>
+    </div>
+  </div>
+  
+  <div class="marquee">
+    <span>Участник турниров РТТ и ITF • Действующий спортсмен • Аренда корта включена • Вода бесплатно • Запись в Telegram • Участник турниров РТТ и ITF • Действующий спортсмен</span>
+  </div>
+</footer>
+
+<script>
+const items = document.querySelectorAll('.fade-up, .fade-left, .fade-right, .fade-in, .scale-in, .bounce-in');
+
+function reveal() {
+  const triggerBottom = window.innerHeight * 0.85;
+  
+  items.forEach(item => {
+    const itemTop = item.getBoundingClientRect().top;
+    
+    if (itemTop < triggerBottom) {
+      item.classList.add('show');
+    }
+  });
+}
+
+window.addEventListener('scroll', reveal);
+window.addEventListener('load', reveal);
+
+// Анимация карточек при скролле
+const cards = document.querySelectorAll('.card');
+cards.forEach(card => {
+  card.addEventListener('mouseenter', function() {
+    this.style.transform = 'translateY(-8px)';
+    this.style.boxShadow = '0 15px 40px rgba(0,0,0,.08)';
+    this.style.borderColor = 'rgba(0,0,0,0.12)';
+  });
+  
+  card.addEventListener('mouseleave', function() {
+    this.style.transform = 'translateY(0)';
+    this.style.boxShadow = '0 10px 30px rgba(0,0,0,.05)';
+    this.style.borderColor = 'rgba(0,0,0,0.08)';
+  });
+});
+
+// Плавная прокрутка для якорных ссылок
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    const targetId = this.getAttribute('href');
+    if (targetId === '#') return;
+    
+    const targetElement = document.querySelector(targetId);
+    if (targetElement) {
+      window.scrollTo({
+        top: targetElement.offsetTop - 60,
+        behavior: 'smooth'
+      });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
